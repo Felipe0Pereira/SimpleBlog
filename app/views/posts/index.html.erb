@@ -1,0 +1,31 @@
+<h1>Publicações recentes</h1>
+
+<% if @posts.empty? %>
+  <div class="post-card">
+    <p>Nenhuma publicação foi encontrada.</p>
+  </div>
+<% end %>
+
+<% @posts.each do |post| %>
+  <article class="post-card">
+    <% if post.images.attached? %>
+      <%= image_tag post.images.first, class: "post-image" %>
+    <% end %>
+
+    <h2><%= link_to post.title, post %></h2>
+
+    <p>
+      <%= truncate(post.description.to_plain_text, length: 150) %>
+    </p>
+
+    <small class="post-meta">
+      Publicado em <%= post.created_at.strftime("%d/%m/%Y") %>
+    </small>
+
+    <div class="post-actions">
+      <%= link_to "Ler publicação", post, class: "button" %>
+    </div>
+  </article>
+<% end %>
+
+<%= render "shared/pagination" %>

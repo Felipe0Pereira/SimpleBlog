@@ -1,0 +1,8 @@
+<%= form_with model: [@post, @comment] do |form| %>
+  <div>
+    <%= form.label :content, "Adicionar comentário" %>
+    <%= form.rich_textarea :content %>
+  </div>
+
+  <%= form.submit "Enviar comentário" %>
+<% end %>

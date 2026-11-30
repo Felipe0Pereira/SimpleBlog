@@ -1,0 +1,10 @@
+<h1>Editar perfil</h1>
+
+<%= form_with model: @user, url: "/profile", method: :patch do |form| %>
+  <div>
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <%= form.submit "Salvar alterações" %>
+<% end %>

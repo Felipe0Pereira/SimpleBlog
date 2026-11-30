@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Meu Blog</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  
+  <body>
+    <header>
+      <nav>
+        <div class="nav-left">
+          <%= link_to "Início", posts_path %>
+          <%= link_to "Nova publicação", new_post_path, class: "button" %>
+        </div>
+
+        <div class="nav-right">
+          <% if current_user %>
+            <%= link_to "Olá, #{current_user.name}", profile_path(username: current_user.username) %>
+            <%= button_to "Sair", logout_path, method: :delete %>
+          <% else %>
+            <%= link_to "Entrar", login_path %>
+            <%= link_to "Cadastrar", new_user_path %>
+          <% end %>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+  </body>
+</html>

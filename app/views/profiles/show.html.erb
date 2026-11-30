@@ -1,0 +1,38 @@
+<div class="profile-header">
+  <h1>Perfil de <%= @user.name %></h1>
+
+  <% if @is_owner %>
+    <%= link_to "Editar perfil", edit_profile_path, class: "button button-small" %>
+  <% end %>
+</div>
+
+<p><%= @user.username %></p>
+
+<% @posts.each do |post| %>
+  <article class="post-card">
+    <% if post.images.attached? %>
+      <%= image_tag post.images.first, class: "post-image" %>
+    <% end %>
+
+    <h2><%= link_to post.title, post %></h2>
+
+    <p>
+      <%= truncate(post.description.to_plain_text, length: 150) %>
+    </p>
+
+    <small class="post-meta">
+      Publicado em <%= post.created_at.strftime("%d/%m/%Y") %>
+    </small>
+
+    <div class="post-actions">
+      <%= link_to "Ler publicação", post, class: "button" %>
+        <% if @is_owner %>
+        <%= link_to "Editar", edit_post_path(post), class: "button" %>
+         <%= button_to "Excluir", post_path(post), method: :delete, class: "button button-danger", data: { turbo_confirm: "Tem certeza que deseja excluir?" } %>
+      <%end %>
+      
+    </div>
+  </article>
+<% end %>
+
+<%= render "shared/pagination" %>

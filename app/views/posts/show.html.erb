@@ -1,0 +1,55 @@
+<div class="post-content">
+  <h1><%= @post.title %></h1>
+  <h2>
+    Autor do post:
+    <% if @post.user && @post.user.username.present? %>
+      <%= link_to @post.user.name, profile_path(username: @post.user.username) %>
+    <% else %>
+      Usuário desconhecido
+    <% end %>
+  </h2>
+  <% @post.images.each do |image| %>
+    <%= image_tag image %>
+  <% end %>
+
+  <p><%= @post.description %></p>
+
+  <%= @post.body %>
+
+  <p class="comment-date">
+    Publicado em:
+    <%= @post.created_at.strftime("%d/%m/%Y") %>
+  </p>
+
+  <% if owner? %>
+    <%= link_to "Editar", edit_post_path(@post), class: "button" %>
+    <%= button_to "Excluir", post_path(@post),method: :delete, class: "button button-danger", data: { turbo_confirm: "Tem certeza?" } %>
+  <% end %>
+
+  <hr>
+  
+  <h2>Comentários</h2>
+
+  <% if authenticated? %>
+    <%= render "comments/form" %>
+  <% end %>
+
+  <% @comments.each do |comment| %>
+    <div class="comment">
+      <strong>
+        <% if comment.user %>
+          <%= link_to comment.user.name, profile_path(username: comment.user.username) %>
+        <% else %>
+          Usuário desconhecido
+        <% end %>
+      </strong>
+      
+      <p><%= comment.content %></p>
+ 
+      <p class="comment-date">
+        Publicado em:
+        <%= comment.created_at&.strftime("%d/%m/%Y às %H:%M") || "Data desconhecida" %>
+      </p>
+    </div>
+  <% end %>
+</div>
